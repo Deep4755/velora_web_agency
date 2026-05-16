@@ -1,18 +1,82 @@
-# React + Vite
+# Velora Web Agency
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive digital agency website built with React, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+🌐 **Live Site:** [https://veloraweb.co.uk](https://veloraweb.co.uk)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **React 19** — UI library
+- **Vite 8** — Build tool & dev server
+- **Tailwind CSS 4** — Utility-first styling
+- **Framer Motion** — Animations
+- **React Router 6** — Client-side routing
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Fully responsive design (mobile, tablet, desktop)
+- Smooth scroll animations
+- Multi-page layout with React Router
+- Services, Portfolio, Pricing, About, and Contact pages
+- FAQ section
+- WhatsApp integration
+- SEO-friendly with dynamic page titles
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-"# velora_web" 
-"# velora_web_agency" 
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/Deep4755/velora_web_agency.git
+cd velora_web_agency
+npm install
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+Build output goes to the `dist/` folder.
+
+## Deployment
+
+This site is hosted on **Hostinger** at [veloraweb.co.uk](https://veloraweb.co.uk).
+
+To deploy updates:
+1. Make your changes
+2. Run `npm run build`
+3. Commit and push to GitHub
+4. Upload the `dist/` folder contents to `public_html` on Hostinger
+
+The `.htaccess` file in `dist/` handles client-side routing for Apache servers.
+
+## Project Structure
+
+```
+src/
+├── assets/          # Images and static assets
+├── components/      # Reusable UI components
+├── data/            # Static data (services, portfolio, pricing)
+├── hooks/           # Custom React hooks
+├── pages/           # Page components
+├── App.jsx          # App routes & layout
+├── main.jsx         # Entry point
+└── index.css        # Global styles
+```
+
+## License
+
+All rights reserved © Velora Web Agency
