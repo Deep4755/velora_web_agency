@@ -20,10 +20,10 @@ const serviceLinks = [
 ];
 
 const socials = [
-  { label: "Facebook", d: "M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" },
-  { label: "Instagram", d: "M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01M6.5 19.5h11a3 3 0 003-3v-11a3 3 0 00-3-3h-11a3 3 0 00-3 3v11a3 3 0 003 3z" },
-  { label: "LinkedIn", d: "M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 6a2 2 0 100-4 2 2 0 000 4z" },
-  { label: "Twitter", d: "M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" },
+  { label: "Facebook", d: "M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z", href: "https://facebook.com/veloraweb" },
+  { label: "Instagram", d: "M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01M6.5 19.5h11a3 3 0 003-3v-11a3 3 0 00-3-3h-11a3 3 0 00-3 3v11a3 3 0 003 3z", href: "https://instagram.com/veloraweb" },
+  { label: "LinkedIn", d: "M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 6a2 2 0 100-4 2 2 0 000 4z", href: "https://linkedin.com/company/veloraweb" },
+  { label: "Twitter", d: "M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z", href: "https://twitter.com/veloraweb" },
 ];
 
 export default function Footer() {
@@ -33,7 +33,7 @@ export default function Footer() {
   return (
     <footer className="section-dark">
       {/* CTA strip */}
-      <div className="relative overflow-hidden" style={{ background: "linear-gradient(135deg, #9b51e0 0%, #6b3fa0 50%, #C9A84C 100%)" }}>
+      <div className="relative overflow-hidden" style={{ background: "linear-gradient(135deg, #4F46E5 0%, #3730a3 50%, #C9A84C 100%)" }}>
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-1/4 w-64 h-64 rounded-full bg-white blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-48 h-48 rounded-full bg-white blur-3xl" />
@@ -44,7 +44,7 @@ export default function Footer() {
             <p className="text-white/70 text-sm">Get a free quote — no obligation, no hidden fees.</p>
           </div>
           <Link to="/contact" className="bg-white font-bold text-sm px-6 py-3 rounded-lg transition-all hover:shadow-lg whitespace-nowrap shrink-0"
-            style={{ color: "#9b51e0" }}>
+            style={{ color: "#4F46E5" }}>
             Get a Free Quote →
           </Link>
         </div>
@@ -57,28 +57,35 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white font-black text-sm"
-                style={{ background: "linear-gradient(135deg, #9b51e0, #C9A84C)" }}>
-                A
+              <div className="w-9 h-9 rounded-lg flex items-center justify-center shadow-md shrink-0 overflow-hidden"
+                style={{ background: "linear-gradient(135deg, #4F46E5 0%, #1B2D63 100%)" }}>
+                <svg width="22" height="22" viewBox="0 0 26 26" fill="none">
+                  <path d="M5 8L13 19L21 8" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9 8L13 14L17 8" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
               </div>
               <div className="flex flex-col leading-none">
-                <span className="font-black text-white text-base tracking-widest">AGENCY</span>
-                <span className="text-[10px] text-[#C9A84C] font-semibold tracking-wider">LONDON</span>
+                <span className="font-bold text-white tracking-tight" style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.05rem" }}>
+                  Velora<span style={{ color: "#C9A84C" }}>Web</span>
+                </span>
+                <span className="text-[9px] text-[#C9A84C] font-semibold tracking-wider uppercase" style={{ fontFamily: "'Inter', sans-serif" }}>LONDON</span>
               </div>
             </Link>
             <p className="text-white/50 text-sm leading-relaxed mb-6">
-              London's trusted digital agency for small businesses. We build websites that look great, load fast, and bring in customers.
+              London's trusted web design studio for small businesses. We build websites that look great, load fast, and bring in customers.
             </p>
             <div className="flex gap-2.5">
               {socials.map((s) => (
                 <a
                   key={s.label}
-                  href="#"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110"
-                  style={{ backgroundColor: "rgba(155,81,224,0.2)" }}
-                  onMouseEnter={e => e.currentTarget.style.backgroundColor = "#9b51e0"}
-                  onMouseLeave={e => e.currentTarget.style.backgroundColor = "rgba(155,81,224,0.2)"}
+                  style={{ backgroundColor: "rgba(79,70,229,0.2)" }}
+                  onMouseEnter={e => e.currentTarget.style.backgroundColor = "#4F46E5"}
+                  onMouseLeave={e => e.currentTarget.style.backgroundColor = "rgba(79,70,229,0.2)"}
                 >
                   <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8}>
                     <path strokeLinecap="round" strokeLinejoin="round" d={s.d} />
@@ -166,7 +173,7 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
-          <p className="text-white/30 text-xs">© 2026 Digital Agency. All Rights Reserved. London, UK.</p>
+          <p className="text-white/30 text-xs">© 2026 VeloraWeb. All Rights Reserved. London, UK.</p>
           <div className="flex gap-5">
             <Link to="/privacy" className="text-white/30 hover:text-white/60 text-xs transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="text-white/30 hover:text-white/60 text-xs transition-colors">Terms & Conditions</Link>

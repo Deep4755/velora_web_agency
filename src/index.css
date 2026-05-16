@@ -17,11 +17,12 @@ body {
   line-height: 1.6;
 }
 
-/* Headings use Poppins — deep navy-purple, never black */
+/* Headings use Playfair Display — elegant, luxury serif */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  line-height: 1.25;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  line-height: 1.2;
   color: #111111;
+  letter-spacing: -0.01em;
 }
 
 /* ─────────────────────────────────────────
@@ -38,7 +39,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-primary {
   background: linear-gradient(135deg, #C9A84C 0%, #E8C96A 100%);
   color: #111111;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 0.8rem 2rem;
@@ -57,7 +58,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-secondary {
   background: linear-gradient(135deg, #4F46E5 0%, #6366f1 100%);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 0.8rem 2rem;
@@ -75,7 +76,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-outline-white {
   border: 2px solid rgba(255,255,255,0.7);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 0.8rem 2rem;
@@ -91,7 +92,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-outline-navy {
   border: 2px solid #1B2D63;
   color: #1B2D63;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 0.8rem 2rem;
@@ -108,7 +109,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-gold {
   background: linear-gradient(135deg, #C9A84C 0%, #E8C96A 100%);
   color: #111111;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 0.8rem 2rem;
@@ -127,7 +128,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-purple {
   background: linear-gradient(135deg, #4F46E5 0%, #6366f1 100%);
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 0.8rem 2rem;
@@ -145,7 +146,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-outline-dark {
   border: 2px solid #1B2D63;
   color: #1B2D63;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 0.8rem 2rem;
@@ -162,7 +163,7 @@ h1, h2, h3, h4, h5, h6 {
    SECTION LABEL (small uppercase tag)
 ───────────────────────────────────────── */
 .section-label {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 1.125rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -239,11 +240,11 @@ h1, h2, h3, h4, h5, h6 {
    DARK SECTION BACKGROUNDS
 ───────────────────────────────────────── */
 .hero-bg {
-  background: linear-gradient(135deg, #1B2563 0%, #121845 50%, #0e1340 100%);
+  background: linear-gradient(135deg, #080d1f 0%, #0d1535 40%, #1a2460 70%, #0e1340 100%);
 }
 
 .section-dark {
-  background: linear-gradient(135deg, #1B2563 0%, #121845 100%);
+  background: linear-gradient(135deg, #080d1f 0%, #0d1535 60%, #1a2460 100%);
 }
 
 /* ─────────────────────────────────────────
@@ -269,27 +270,30 @@ h1, h2, h3, h4, h5, h6 {
    TYPOGRAPHY HELPERS
 ───────────────────────────────────────── */
 .heading-xl {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2rem, 4.5vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.12;
   color: #ffffff;
+  letter-spacing: -0.02em;
 }
 
 .heading-lg {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.12;
   color: #111111;
+  letter-spacing: -0.02em;
 }
 
 .heading-md {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(1.375rem, 3vw, 2rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #111111;
+  letter-spacing: -0.01em;
 }
 
 .body-lg {
@@ -374,4 +378,64 @@ html, body {
     padding: 1rem 1.125rem;
     font-size: 1rem;
   }
+}
+
+/* ─────────────────────────────────────────
+   KEYFRAME ANIMATIONS
+───────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-26px) scale(1.03); }
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes shimmer-gold {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+.animate-float-delay { animation: float 5s ease-in-out 2.5s infinite; }
+.animate-marquee { animation: marquee 30s linear infinite; }
+.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+
+/* Animated shimmer gold text */
+.animate-shimmer-gold {
+  background: linear-gradient(90deg, #c9a84c 0%, #f0d47a 25%, #e8c96a 50%, #f0d47a 75%, #c9a84c 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-gold 4s ease-in-out infinite;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Scroll progress bar (width set via inline style in Navbar) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  z-index: 9999;
+  background: linear-gradient(90deg, #4F46E5 0%, #818cf8 50%, #C9A84C 100%);
+  transition: width 0.08s linear;
+  pointer-events: none;
 }

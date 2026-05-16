@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { stats, testimonials } from "../data/portfolio";
-import AnimateIn, { StaggerContainer, StaggerItem } from "../components/AnimateIn";
+import { StaggerContainer, StaggerItem } from "../components/AnimateIn";
+import BrowserMockup from "../components/BrowserMockup";
+import usePageTitle from "../hooks/usePageTitle";
 
 const filters = ["All", "Landing Pages", "Business Websites", "Ecommerce"];
 const tagMap = { All: null, "Landing Pages": "landing", "Business Websites": "business", Ecommerce: "ecommerce" };
@@ -49,6 +51,7 @@ const caseStudies = [
 ];
 
 export default function PortfolioPage() {
+  usePageTitle("Portfolio");
   const [activeFilter, setActiveFilter] = useState("All");
 
   const filtered = tagMap[activeFilter] === null
@@ -75,7 +78,7 @@ export default function PortfolioPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {stats.map((s, i) => (
               <div key={i} className="py-2">
-                <p className="font-black text-4xl mb-1 text-gradient-gold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{s.value}</p>
+                <p className="font-black text-4xl mb-1 text-gradient-gold" style={{ fontFamily: "'Inter', sans-serif" }}>{s.value}</p>
                 <p className="text-white/50 text-sm uppercase tracking-wider">{s.label}</p>
               </div>
             ))}
@@ -100,8 +103,8 @@ export default function PortfolioPage() {
                 className="text-sm font-semibold px-5 py-2.5 rounded-xl border-2 transition-all"
                 style={
                   activeFilter === f
-                    ? { backgroundColor: "#1B2563", color: "white", borderColor: "#1B2563", fontFamily: "'Plus Jakarta Sans', sans-serif" }
-                    : { backgroundColor: "white", color: "#111111", borderColor: "#e5e7eb", fontFamily: "'Plus Jakarta Sans', sans-serif" }
+                    ? { backgroundColor: "#1B2563", color: "white", borderColor: "#1B2563", fontFamily: "'Inter', sans-serif" }
+                    : { backgroundColor: "white", color: "#111111", borderColor: "#e5e7eb", fontFamily: "'Inter', sans-serif" }
                 }
                 onMouseEnter={e => { if (activeFilter !== f) { e.currentTarget.style.borderColor = "#4F46E5"; e.currentTarget.style.color = "#4F46E5"; } }}
                 onMouseLeave={e => { if (activeFilter !== f) { e.currentTarget.style.borderColor = "#e5e7eb"; e.currentTarget.style.color = "#1B2563"; } }}
@@ -114,40 +117,39 @@ export default function PortfolioPage() {
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map(project => (
               <StaggerItem key={project.id}>
-              <div className="rounded-2xl overflow-hidden border border-gray-100 card-hover bg-white shadow-sm">
-                <div className={`h-52 bg-gradient-to-br ${project.gradient} flex flex-col items-center justify-center gap-2`}>
-                  <div className="w-12 h-12 rounded-xl bg-white/70 flex items-center justify-center shadow-sm">
-                    <svg className="w-6 h-6 text-[#4F46E5]/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+                <div className="rounded-2xl overflow-hidden border border-gray-100 card-hover bg-white shadow-sm">
+                  <BrowserMockup url={project.liveUrl} title={project.title} gradient={project.gradient} />
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-2">
+                      <p className="text-[#C9A84C] text-xs font-bold uppercase tracking-wider">{project.category}</p>
+                      {project.liveUrl && (
+                        <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full uppercase tracking-wide">● Live</span>
+                      )}
+                    </div>
+                    <h3 className="font-semibold text-base text-[#111111] mb-4" style={{ fontFamily: "'Inter', sans-serif" }}>{project.title}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-semibold text-white px-4 py-2 rounded-lg transition-all hover:shadow-md inline-block"
+                          style={{ background: "linear-gradient(135deg, #4F46E5, #6366f1)", fontFamily: "'Inter', sans-serif" }}
+                        >
+                          View Live ↗
+                        </a>
+                      ) : (
+                        <Link
+                          to="/contact"
+                          className="text-sm font-semibold border-2 border-[#1B2D63] text-[#1B2D63] hover:bg-[#1B2D63] hover:text-white px-4 py-2 rounded-lg transition-colors inline-block"
+                          style={{ fontFamily: "'Inter', sans-serif" }}
+                        >
+                          Get Quote →
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                  <span className="text-[#111111]/30 text-sm font-medium">Project Screenshot</span>
                 </div>
-                <div className="p-6">
-                  <p className="text-[#C9A84C] text-xs font-bold mb-1.5 uppercase tracking-wider">{project.category}</p>
-                  <h3 className="font-semibold text-base text-[#111111] mb-4" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{project.title}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    <Link
-                      to="/contact"
-                      className="text-sm font-semibold border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-white px-4 py-2 rounded-lg transition-colors inline-block"
-                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                    >
-                      View Project →
-                    </Link>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-semibold bg-[#25D366] hover:bg-[#1fb855] text-white px-4 py-2 rounded-lg transition-colors inline-block"
-                        style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                      >
-                        View Live ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -170,7 +172,7 @@ export default function PortfolioPage() {
                     {cs.icon}
                   </div>
                   <div className="p-7 flex-1">
-                    <h3 className="font-semibold text-lg text-[#111111] mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{cs.title}</h3>
+                    <h3 className="font-semibold text-lg text-[#111111] mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>{cs.title}</h3>
                     <span
                       className="inline-block text-[#111111] text-xs font-bold px-4 py-1.5 rounded-full mb-5"
                       style={{ background: "linear-gradient(135deg, #C9A84C, #E8C96A)" }}
@@ -179,11 +181,11 @@ export default function PortfolioPage() {
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div>
-                        <p className="text-sm font-semibold text-[#111111] uppercase tracking-wider mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>The Challenge</p>
+                        <p className="text-sm font-semibold text-[#111111] uppercase tracking-wider mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>The Challenge</p>
                         <p className="body-md">{cs.challenge}</p>
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-[#111111] uppercase tracking-wider mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Our Solution</p>
+                        <p className="text-sm font-semibold text-[#111111] uppercase tracking-wider mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>Our Solution</p>
                         <p className="body-md">{cs.solution}</p>
                       </div>
                     </div>
@@ -217,7 +219,7 @@ export default function PortfolioPage() {
                     {t.name[0]}
                   </div>
                   <div>
-                    <p className="font-semibold text-base text-[#111111]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{t.name}</p>
+                    <p className="font-semibold text-base text-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>{t.name}</p>
                     <p className="text-sm text-gray-400">{t.role}</p>
                   </div>
                 </div>

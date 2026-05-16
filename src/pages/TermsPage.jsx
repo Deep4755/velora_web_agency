@@ -1,4 +1,5 @@
 import AnimateIn from "../components/AnimateIn";
+import usePageTitle from "../hooks/usePageTitle";
 
 const sections = [
   {
@@ -39,6 +40,7 @@ const sections = [
 ];
 
 export default function TermsPage() {
+  usePageTitle("Terms & Conditions");
   return (
     <>
       {/* Hero */}

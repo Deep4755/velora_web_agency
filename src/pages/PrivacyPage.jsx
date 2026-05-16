@@ -1,4 +1,5 @@
 import AnimateIn from "../components/AnimateIn";
+import usePageTitle from "../hooks/usePageTitle";
 
 const sections = [
   {
@@ -24,16 +25,17 @@ const sections = [
   {
     title: "Your Rights",
     content:
-      "You have the right to request access to, correction of, or deletion of your personal data at any time. Simply contact us at hello@agency.co.uk and we will respond within 30 days.",
+      "You have the right to request access to, correction of, or deletion of your personal data at any time. Simply contact us at veloraweb00@gmail.com and we will respond within 30 days.",
   },
   {
     title: "Contact",
     content:
-      "If you have any questions about how we handle your data, please contact us at hello@agency.co.uk. We are committed to protecting your privacy and handling your information responsibly.",
+      "If you have any questions about how we handle your data, please contact us at veloraweb00@gmail.com. We are committed to protecting your privacy and handling your information responsibly.",
   },
 ];
 
 export default function PrivacyPage() {
+  usePageTitle("Privacy Policy");
   return (
     <>
       {/* Hero */}

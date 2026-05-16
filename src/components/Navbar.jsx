@@ -13,9 +13,14 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min((window.scrollY / max) * 100, 100) : 0);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -26,27 +31,36 @@ export default function Navbar() {
         scrolled ? "shadow-md" : ""
       }`}
     >
+      <div
+        className="scroll-progress"
+        style={{ width: `${progress}%` }}
+        aria-hidden="true"
+      />
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-[90px]">
 
           {/* ── Logo ── */}
           <Link to="/" className="flex items-center gap-3 shrink-0">
+            {/* VeloraWeb logo mark */}
             <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center text-white font-black text-lg select-none shadow-sm"
-              style={{ background: "linear-gradient(135deg, #4F46E5, #C9A84C)" }}
+              className="w-11 h-11 rounded-xl flex items-center justify-center shadow-md shrink-0 overflow-hidden"
+              style={{ background: "linear-gradient(135deg, #4F46E5 0%, #1B2D63 100%)" }}
             >
-              A
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <path d="M5 8L13 19L21 8" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M9 8L13 14L17 8" stroke="#C9A84C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </div>
-            <div className="flex flex-col leading-tight">
+            <div className="flex flex-col leading-none">
               <span
-                className="font-black text-[#111111] text-xl tracking-wide"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                className="font-bold text-[#111111] tracking-tight"
+                style={{ fontFamily: "'Playfair Display', serif", fontSize: "1.15rem", letterSpacing: "-0.01em" }}
               >
-                AGENCY
+                Velora<span style={{ color: "#4F46E5" }}>Web</span>
               </span>
               <span
-                className="text-[11px] text-[#4F46E5] font-semibold tracking-widest uppercase"
-                style={{ fontFamily: "'Inter', sans-serif" }}
+                className="text-[10px] font-semibold tracking-widest uppercase"
+                style={{ fontFamily: "'Inter', sans-serif", color: "#C9A84C" }}
               >
                 London
               </span>

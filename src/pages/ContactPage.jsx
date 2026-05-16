@@ -1,17 +1,54 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import FAQSection from "../components/FAQSection";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function ContactPage() {
+  usePageTitle("Contact");
   const [form, setForm] = useState({
     name: "", email: "", phone: "", company: "",
     projectType: "Landing Page", budget: "£150 - £300",
     timeline: "As soon as possible", message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const handle = e => setForm({ ...form, [e.target.name]: e.target.value });
-  const submit = e => { e.preventDefault(); setSubmitted(true); };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    setError("");
+
+    try {
+      // Send form data to Formspree (replace YOUR_FORM_ID with your actual Formspree form ID)
+      const response = await fetch("https://formspree.io/f/YOUR_FORM_ID", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          company: form.company,
+          projectType: form.projectType,
+          budget: form.budget,
+          timeline: form.timeline,
+          message: form.message,
+        }),
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        setError("Something went wrong. Please try again or email us directly.");
+      }
+    } catch {
+      setError("Network error. Please try again or email us directly at veloraweb00@gmail.com");
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <>
@@ -52,33 +89,33 @@ export default function ContactPage() {
                   <form onSubmit={submit} className="space-y-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                        <label htmlFor="contact-name" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
                           Name <span className="text-red-400">*</span>
                         </label>
-                        <input type="text" name="name" value={form.name} onChange={handle} placeholder="Your full name" required className="input-field" />
+                        <input id="contact-name" type="text" name="name" value={form.name} onChange={handle} placeholder="Your full name" required className="input-field" />
                       </div>
                       <div>
-                        <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                        <label htmlFor="contact-email" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
                           Email <span className="text-red-400">*</span>
                         </label>
-                        <input type="email" name="email" value={form.email} onChange={handle} placeholder="your@email.com" required className="input-field" />
+                        <input id="contact-email" type="email" name="email" value={form.email} onChange={handle} placeholder="your@email.com" required className="input-field" />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Phone</label>
-                        <input type="tel" name="phone" value={form.phone} onChange={handle} placeholder="+44 ..." className="input-field" />
+                        <label htmlFor="contact-phone" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>Phone</label>
+                        <input id="contact-phone" type="tel" name="phone" value={form.phone} onChange={handle} placeholder="+44 ..." className="input-field" />
                       </div>
                       <div>
-                        <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Company</label>
-                        <input type="text" name="company" value={form.company} onChange={handle} placeholder="Your company name" className="input-field" />
+                        <label htmlFor="contact-company" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>Company</label>
+                        <input id="contact-company" type="text" name="company" value={form.company} onChange={handle} placeholder="Your company name" className="input-field" />
                       </div>
                     </div>
                     <div>
-                      <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                      <label htmlFor="contact-projectType" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
                         Project Type <span className="text-red-400">*</span>
                       </label>
-                      <select name="projectType" value={form.projectType} onChange={handle} className="input-field">
+                      <select id="contact-projectType" name="projectType" value={form.projectType} onChange={handle} className="input-field">
                         <option>Landing Page</option>
                         <option>Business Website</option>
                         <option>Ecommerce Store</option>
@@ -89,8 +126,8 @@ export default function ContactPage() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Budget</label>
-                        <select name="budget" value={form.budget} onChange={handle} className="input-field">
+                        <label htmlFor="contact-budget" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>Budget</label>
+                        <select id="contact-budget" name="budget" value={form.budget} onChange={handle} className="input-field">
                           <option>£150 - £300</option>
                           <option>£300 - £800</option>
                           <option>£500 - £1500</option>
@@ -99,8 +136,8 @@ export default function ContactPage() {
                         </select>
                       </div>
                       <div>
-                        <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Timeline</label>
-                        <select name="timeline" value={form.timeline} onChange={handle} className="input-field">
+                        <label htmlFor="contact-timeline" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>Timeline</label>
+                        <select id="contact-timeline" name="timeline" value={form.timeline} onChange={handle} className="input-field">
                           <option>As soon as possible</option>
                           <option>Within 2 weeks</option>
                           <option>Within a month</option>
@@ -109,10 +146,11 @@ export default function ContactPage() {
                       </div>
                     </div>
                     <div>
-                      <label className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                      <label htmlFor="contact-message" className="text-sm font-semibold text-[#111111] block mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>
                         Message <span className="text-red-400">*</span>
                       </label>
                       <textarea
+                        id="contact-message"
                         name="message"
                         value={form.message}
                         onChange={handle}
@@ -122,7 +160,12 @@ export default function ContactPage() {
                         className="input-field resize-none"
                       />
                     </div>
-                    <button type="submit" className="btn-primary w-full text-center">Send Message →</button>
+                    {error && (
+                      <p className="text-sm text-red-500 text-center" role="alert">{error}</p>
+                    )}
+                    <button type="submit" disabled={sending} className="btn-primary w-full text-center disabled:opacity-60 disabled:cursor-not-allowed">
+                      {sending ? "Sending..." : "Send Message →"}
+                    </button>
                     <p className="text-sm text-gray-400 text-center">We'll respond within 24 hours. No spam, ever.</p>
                     <p className="text-xs text-gray-400 text-center mt-1">By submitting this form, you agree that we may contact you about your enquiry. We never sell your details.</p>
                   </form>
@@ -142,7 +185,7 @@ export default function ContactPage() {
                     {info.icon}
                   </div>
                   <div>
-                    <p className="font-semibold text-base text-[#111111] mb-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>{info.label}</p>
+                    <p className="font-semibold text-base text-[#111111] mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>{info.label}</p>
                     {info.href
                       ? <a href={info.href} className="text-base font-medium text-[#4F46E5] hover:underline">{info.value}</a>
                       : <p className="text-base font-medium text-[#4F46E5]">{info.value}</p>
@@ -153,14 +196,14 @@ export default function ContactPage() {
               ))}
 
               <div className="rounded-2xl p-6" style={{ background: "linear-gradient(135deg, #4F46E5, #6366f1)" }}>
-                <p className="font-semibold text-base text-white mb-2" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>⚡ Quick Response</p>
+                <p className="font-semibold text-base text-white mb-2" style={{ fontFamily: "'Inter', sans-serif" }}>⚡ Quick Response</p>
                 <p className="text-sm text-white/70 leading-relaxed">
                   We typically respond to all enquiries within 24 hours. Need faster? Call us directly for immediate assistance.
                 </p>
               </div>
 
               <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-                <p className="font-semibold text-base text-[#111111] mb-5" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>What Happens Next?</p>
+                <p className="font-semibold text-base text-[#111111] mb-5" style={{ fontFamily: "'Inter', sans-serif" }}>What Happens Next?</p>
                 <ul className="space-y-4">
                   {["We review your project details", "We send you a free quote within 24h", "We schedule a discovery call", "We start building your website"].map((step, i) => (
                     <li key={i} className="flex items-start gap-3">

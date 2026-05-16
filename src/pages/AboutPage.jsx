@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { stats } from "../data/portfolio";
-import AnimateIn, { StaggerContainer, StaggerItem } from "../components/AnimateIn";
+import { StaggerContainer, StaggerItem } from "../components/AnimateIn";
+import usePageTitle from "../hooks/usePageTitle";
 
 const values = [
   { icon: "🎯", title: "Results Focused", desc: "We don't just build websites — we build websites that bring in customers and grow your business." },
@@ -12,22 +13,16 @@ const values = [
 ];
 
 const milestones = [
-  { year: "2018", title: "Agency Founded", desc: "Started as a one-person freelance operation in London." },
+  { year: "2018", title: "VeloraWeb Founded", desc: "Started as a one-person freelance operation in London." },
   { year: "2019", title: "First 10 Clients", desc: "Grew to serve 10 small businesses across London and the South East." },
   { year: "2020", title: "Team Expansion", desc: "Brought on our first designer and SEO specialist to serve clients better." },
   { year: "2021", title: "Ecommerce Launch", desc: "Added ecommerce as a core service, helping retailers sell online." },
   { year: "2023", title: "50+ Projects", desc: "Delivered over 50 websites with a 98% client satisfaction rate." },
-  { year: "2026", title: "Growing Strong", desc: "Now a full-service digital agency with a team of 4 specialists." },
-];
-
-const team = [
-  { name: "James Carter", role: "Founder & Lead Developer", initials: "JC", bio: "10+ years building websites for small businesses across the UK." },
-  { name: "Sarah Mitchell", role: "UI/UX Designer", initials: "SM", bio: "Passionate about clean, conversion-focused design that users love." },
-  { name: "David Okafor", role: "SEO & Marketing", initials: "DO", bio: "Helping businesses rank higher and attract more customers online." },
-  { name: "Priya Sharma", role: "Ecommerce Specialist", initials: "PS", bio: "Expert in Shopify and WooCommerce stores that actually sell." },
+  { year: "2026", title: "Growing Strong", desc: "VeloraWeb now delivers full-service web solutions for businesses across London and the UK." },
 ];
 
 export default function AboutPage() {
+  usePageTitle("About Us");
   return (
     <>
       {/* Hero */}
@@ -35,9 +30,9 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="section-label mb-4">About Our Agency</p>
+              <p className="section-label mb-4">About VeloraWeb</p>
               <h1 className="heading-xl mb-4">
-                London's Trusted Digital Agency for Small Businesses
+                London's Trusted Web Studio for Small Businesses
               </h1>
               <div className="accent-line" />
               <p className="text-white/60 text-base leading-relaxed mb-4">
@@ -70,13 +65,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
             <div>
-              <span className="section-label">About Our Agency</span>
+              <span className="section-label">About VeloraWeb</span>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#111111] mb-3">
                 We help small businesses build a professional online presence without making the process complicated.
               </h2>
               <div className="accent-line" />
               <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                We are a small digital agency focused on creating clean, modern and easy-to-use websites for local businesses, startups and personal brands. Our aim is to make the whole process simple: clear planning, honest pricing, responsive design and a website that works smoothly on mobile, tablet and desktop.
+                VeloraWeb is a London-based web design studio focused on creating clean, modern and easy-to-use websites for local businesses, startups and personal brands. Our aim is to make the whole process simple: clear planning, honest pricing, responsive design and a website that works smoothly on mobile, tablet and desktop.
               </p>
               <p className="text-gray-600 text-sm leading-relaxed mb-8">
                 Whether you need a landing page, a business website, a portfolio or a small ecommerce store, we build websites that look professional and help customers understand your services quickly.
@@ -152,36 +147,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="bg-white py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="section-label">The People</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#111111] mb-3">Meet the Team</h2>
-            <div className="accent-line mx-auto" />
-            <p className="text-gray-500 text-sm">Small team, big results</p>
-          </div>
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {team.map((m, i) => (
-              <StaggerItem key={i}>
-              <div className="text-center rounded-xl p-6 border border-gray-100 card-hover"
-                style={{ background: "linear-gradient(180deg, #fafafa, #f5f3ff)" }}>
-                <div className="w-20 h-20 rounded-full flex items-center justify-center text-white font-black text-xl mx-auto mb-4"
-                  style={{ background: "linear-gradient(135deg, #9b51e0, #6b3fa0)" }}>
-                  {m.initials}
-                </div>
-                <h3 className="font-bold text-sm text-[#111111] mb-1">{m.name}</h3>
-                <p className="text-[#C9A84C] text-xs font-bold mb-3">{m.role}</p>
-                <p className="text-gray-500 text-xs leading-relaxed">{m.bio}</p>
-              </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="py-20" style={{ background: "linear-gradient(135deg, #9b51e0 0%, #6b3fa0 50%, #C9A84C 100%)" }}>
+      <section className="py-20" style={{ background: "linear-gradient(135deg, #4F46E5 0%, #3730a3 50%, #C9A84C 100%)" }}>
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Ready to Work Together?</h2>
           <p className="text-white/70 text-sm mb-8 leading-relaxed">

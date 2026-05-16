@@ -60,22 +60,22 @@ export const testimonials = [
   {
     id: 1,
     quote:
-      "Excellent service and great communication throughout. Our new website has helped us get more customers.",
-    name: "Client Name",
-    role: "Business Owner",
+      "VeloraWeb built our restaurant website in under two weeks and the results were immediate — we're getting online bookings every day now. The design looks brilliant on mobile too.",
+    name: "Marco T.",
+    role: "Restaurant Owner, East London",
   },
   {
     id: 2,
     quote:
-      "Excellent service and great communication throughout. Our new website has helped us get more customers.",
-    name: "Client Name",
-    role: "Business Owner",
+      "I was sceptical about getting a website for my plumbing business but VeloraWeb made it dead simple. No jargon, fixed price, and my phone hasn't stopped ringing since it went live.",
+    name: "Danny R.",
+    role: "Sole Trader, South London",
   },
   {
     id: 3,
     quote:
-      "Excellent service and great communication throughout. Our new website has helped us get more customers.",
-    name: "Client Name",
-    role: "Business Owner",
+      "Professional from start to finish. They understood exactly what my online shop needed and delivered on time. Sales have nearly doubled in the first month. Couldn't be happier.",
+    name: "Aisha K.",
+    role: "Ecommerce Store Owner",
   },
 ];
