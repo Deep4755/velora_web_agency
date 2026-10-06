@@ -32,7 +32,7 @@ A modern, responsive digital agency website built with React, Vite, and Tailwind
 ### Installation
 
 ```bash
-git clone https://github.com/Deep4755/velora_web_agency.git
+git clone https://github.com/KodeByDeep/velora-web-agency.git
 cd velora_web_agency
 npm install
 ```
